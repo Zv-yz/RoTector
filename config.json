@@ -1,6 +1,6 @@
 {
     "Template": "build/Template.luau",
-    "Version": "1.0.0",
+    "Version": "1.0.0-p1",
 
     "Builds": [
         {

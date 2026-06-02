@@ -47,9 +47,6 @@ local function GetReasons(Data: {[string]: string}, ShowMessage: boolean?)
 	local Concat = {}
 
 	for Reason, Info in pairs(Data.reasons) do
-		for a,b in pairs(Info or {}) do
-			print(a,b)
-		end
 		table.insert(Concat, string.format("%s%s", Reason, ShowMessage and ": " .. tostring(Info.message) or ""))
 	end
 
@@ -83,6 +80,11 @@ end
 
 local function Update(UserId: number, Data)
 	local Player = Players:GetPlayerByUserId(UserId)
+
+	if not Player then
+		return
+	end
+
 	local Thumbnail = Players:GetUserThumbnailAsync(UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100) -- Mugshot
 	local Name = string.format("%s (@%s)", Player.DisplayName, Player.Name)
 
