@@ -1,0 +1,6 @@
+{
+    "luau-lsp.types.definitionFiles": [
+        "./.globals/Envoriment.d.luau",
+        "./.globals/Global.d.luau"
+    ],
+}

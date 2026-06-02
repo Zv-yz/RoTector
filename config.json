@@ -1,0 +1,22 @@
+{
+    "Template": "build/Template.luau",
+    "Version": "1.0.0",
+
+    "Builds": [
+        {
+            "Name": "Release",
+            "DLConfig": "build/.darklua_release.json",
+
+            "Input": "src/init.luau",
+            "Output": "dist/Release.luau"
+        },
+
+        {
+            "Name": "Debug",
+            "DLConfig": "build/.darklua_debug.json",
+
+            "Input": "src/init.luau",
+            "Output": "dist/Debug.luau"
+        }
+    ]
+}

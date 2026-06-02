@@ -1,0 +1,55 @@
+name: release
+
+on:
+    workflow_dispatch:
+    push:
+
+permissions:
+    contents: write
+
+jobs:
+    release:
+        name: "Release"
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 1
+
+            - uses: CompeyDev/setup-rokit@v0.2.1
+              name: Install RoKit
+
+            - name: Set permission to build script
+              run: chmod +x ./scripts/build.sh
+
+            - name: Build bundle
+              run: ./scripts/build.sh
+
+            - name: Copy script
+              run: |
+                cp ./dist/Release.luau ./Rotector.luau
+
+            - name: Read version
+              id: version
+              run: |
+                VERSION=$(jq -r '.Version' config.json)
+                echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+            - name: Create Release
+              env:
+                GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                
+              run: |
+                VERSION="${{ steps.version.outputs.version }}"
+                echo "Creating release: $VERSION"
+
+                if ! gh release view "$VERSION" >/dev/null 2>&1; then
+                  gh release create "$VERSION" --title "$VERSION" --generate-notes
+                fi
+
+            - name: Upload Script to Release
+              env:
+                GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: gh release upload "${{ steps.version.outputs.version }}" Rotector.luau --clobber

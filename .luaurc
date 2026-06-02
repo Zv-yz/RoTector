@@ -1,0 +1,10 @@
+{
+    "aliases": {
+        "lune": "./.lune",
+        "Components": "./src/UI/Components",
+
+        "Notification": "./src/UI/Notification.luau",
+        "HttpClient": "./src/HttpClient.luau",
+        "Utils": "./src/Utils.luau"
+    }
+}
